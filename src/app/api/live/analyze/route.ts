@@ -4,6 +4,9 @@ import { updatePosteriors, evidenceSensitivity, generateVerdict } from '@/lib/en
 import { Hypothesis, EvidenceItem } from '@/lib/types/graph';
 import { multiSearch, formatSearchContext } from '@/lib/engine/live/web-search';
 
+// Several model calls run back to back, so allow the full platform limit.
+export const maxDuration = 300;
+
 function parseJSON<T>(text: string): T | null {
   const jsonMatch = text.match(/[\[{][\s\S]*[\]}]/);
   if (!jsonMatch) return null;

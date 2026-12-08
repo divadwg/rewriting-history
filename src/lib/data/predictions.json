@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-08",
+  "predictions": [
+    {
+      "id": "p-fr-trillion",
+      "claim": "french-banks-treasury-repo",
+      "madeOn": "2026-12-08",
+      "statement": "No regulator or central bank publication will report French banks' US Treasury repo exposure or collateral reuse at $1 trillion or more.",
+      "probability": 0.9,
+      "resolvesBy": "2027-12-31",
+      "resolutionSource": "OFR, Federal Reserve, ACPR, Banque de France, ECB and FSB publications",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": null
+    },
+    {
+      "id": "p-mandate-date",
+      "claim": "french-banks-treasury-repo",
+      "madeOn": "2026-12-08",
+      "statement": "The 30 June 2027 compliance date for Treasury repo clearing takes effect without a further extension.",
+      "probability": 0.6,
+      "resolvesBy": "2027-06-30",
+      "resolutionSource": "SEC releases and the Federal Register",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": null
+    },
+    {
+      "id": "p-residual-intragroup",
+      "claim": "c-residual-intragroup",
+      "madeOn": "2026-12-08",
+      "statement": "The first OFR publication on uncleared bilateral repo covering a period after 30 June 2027 shows affiliates accounting for more than 65% of zero-haircut repo outstanding, up from about 50% in early 2025.",
+      "probability": 0.55,
+      "resolvesBy": "2028-06-30",
+      "resolutionSource": "OFR blog, briefs and non-centrally cleared bilateral repo data",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": null
+    },
+    {
+      "id": "p-quarter-end-netting",
+      "claim": "c-quarter-end-netting",
+      "madeOn": "2026-12-08",
+      "statement": "BNP Paribas's repo balance with US money funds falls by a smaller percentage between end-August and end-September 2027 than between end-August and end-September 2026.",
+      "probability": 0.5,
+      "resolvesBy": "2027-11-30",
+      "resolutionSource": "SEC N-MFP filings; Crane Data monthly holdings",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "A coin-flip prior: the chain is well formed but the one source that bears on it points the other way."
+    },
+    {
+      "id": "p-hedge-fund-haircuts",
+      "claim": "c-hedge-fund-haircuts",
+      "madeOn": "2026-12-08",
+      "statement": "OFR data covering a period after 30 June 2027 show less than 50% of hedge fund repo at zero haircut, down from 65% in early 2025.",
+      "probability": 0.6,
+      "resolvesBy": "2028-06-30",
+      "resolutionSource": "OFR blog, briefs and non-centrally cleared bilateral repo data",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": null
+    }
+  ]
+}

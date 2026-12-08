@@ -1,0 +1,665 @@
+{
+  "updatedAt": "2026-12-08",
+  "terms": [
+    {
+      "id": "qe_leverage",
+      "label": "Leverage ratio is measured at quarter-end for EU banks",
+      "kind": "rule"
+    },
+    {
+      "id": "intra_q_repo",
+      "label": "Banks run larger repo books between reporting dates",
+      "kind": "behaviour"
+    },
+    {
+      "id": "fr_mmf_share",
+      "label": "French banks rank among the top repo counterparties of US money funds",
+      "kind": "market_state"
+    },
+    {
+      "id": "qe_withdraw",
+      "label": "Dealer repo capacity contracts at quarter-end",
+      "kind": "market_state"
+    },
+    {
+      "id": "mmf_to_ficc",
+      "label": "Money funds concentrate repo lending in centrally cleared trades",
+      "kind": "market_state"
+    },
+    {
+      "id": "title_transfer",
+      "label": "A repo transfers title to the collateral",
+      "kind": "rule"
+    },
+    {
+      "id": "free_reuse",
+      "label": "The repo buyer can reuse collateral with no quantitative cap",
+      "kind": "behaviour"
+    },
+    {
+      "id": "reuse_chain",
+      "label": "Dealer banks reuse a large share of the collateral they receive",
+      "kind": "quantity"
+    },
+    {
+      "id": "collateral_run",
+      "label": "Dealers are exposed to collateral runs",
+      "kind": "market_state"
+    },
+    {
+      "id": "nccbr_zero",
+      "label": "Most uncleared bilateral repo carries a zero haircut",
+      "kind": "market_state"
+    },
+    {
+      "id": "hf_zero",
+      "label": "Hedge funds borrow in repo at zero haircut",
+      "kind": "behaviour"
+    },
+    {
+      "id": "affil_zero",
+      "label": "About half of zero-haircut uncleared repo is between affiliates",
+      "kind": "market_state"
+    },
+    {
+      "id": "mandate",
+      "label": "SEC mandate: eligible Treasury repo must be centrally cleared from 30 June 2027",
+      "kind": "rule"
+    },
+    {
+      "id": "to_cleared",
+      "label": "Uncleared Treasury repo with clearing members moves into central clearing",
+      "kind": "event"
+    },
+    {
+      "id": "ccp_margin",
+      "label": "Those trades become subject to clearinghouse margin",
+      "kind": "market_state"
+    },
+    {
+      "id": "netting",
+      "label": "Dealers gain balance sheet netting",
+      "kind": "market_state"
+    },
+    {
+      "id": "affil_exempt",
+      "label": "Certain inter-affiliate repo is exempt from clearing",
+      "kind": "rule"
+    },
+    {
+      "id": "residual_intragroup",
+      "label": "What stays uncleared at zero haircut is mostly intragroup",
+      "kind": "market_state"
+    },
+    {
+      "id": "hf_squeeze",
+      "label": "Zero-haircut financing for hedge funds shrinks",
+      "kind": "market_state"
+    },
+    {
+      "id": "fr_reuse_rule",
+      "label": "A France-only rule permits collateral reuse barred elsewhere",
+      "kind": "rule"
+    },
+    {
+      "id": "fr_trillion",
+      "label": "French banks carry a collateral funding gap near $1 trillion",
+      "kind": "quantity"
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "from": "qe_leverage",
+      "to": "intra_q_repo",
+      "statement": "Measuring leverage only at quarter-end lets banks carry larger repo books in between.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "EU",
+          "FR",
+          "US"
+        ],
+        "actors": [
+          "eu_banks",
+          "french_banks"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "Risk.net, Can US money funds rely on French banks for repo liquidity?",
+          "url": "https://www.risk.net/derivatives/2469510/can-us-money-funds-rely-french-banks-repo-liquidity",
+          "grounding": "searched"
+        },
+        {
+          "title": "ECB Working Paper 2771, Window dressing of regulatory metrics: evidence from repo markets",
+          "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2771~fc55bab0d6.en.pdf",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L2",
+      "from": "intra_q_repo",
+      "to": "fr_mmf_share",
+      "statement": "Larger intra-quarter repo books made French banks leading borrowers from US money funds.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "french_banks",
+          "money_funds"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "Risk.net, L’exception française: why French banks dominate US repo trading",
+          "url": "https://www.risk.net/derivatives/2469133/lexception-francaise-why-french-banks-dominate-us-repo-trading",
+          "grounding": "searched"
+        },
+        {
+          "title": "Crane Data, Nov. MF Portfolio Holdings (data to 31 Oct 2026)",
+          "url": "https://cranedata.com/archives/all-articles/11598/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L3",
+      "from": "intra_q_repo",
+      "to": "qe_withdraw",
+      "statement": "Books built up between reporting dates are run down before them: about 12.5% before quarter-ends and up to 25% before year-ends for euro area banks.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "EU",
+          "FR",
+          "US"
+        ],
+        "actors": [
+          "eu_banks",
+          "french_banks",
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "ECB Working Paper 2771, Window dressing of regulatory metrics: evidence from repo markets",
+          "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2771~fc55bab0d6.en.pdf",
+          "grounding": "searched"
+        },
+        {
+          "title": "Risk.net, Can US money funds rely on French banks for repo liquidity?",
+          "url": "https://www.risk.net/derivatives/2469510/can-us-money-funds-rely-french-banks-repo-liquidity",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L4",
+      "from": "qe_withdraw",
+      "to": "mmf_to_ficc",
+      "statement": "Quarter-end dealer pullback pushes money funds toward cleared repo. The shift to cleared lending is documented; this cause for it is not.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "contested",
+      "confidence": 0.4,
+      "sources": [
+        {
+          "title": "OFR Blog, MMF Monitor Shows Shift to Cleared Repo Lending",
+          "url": "https://www.financialresearch.gov/the-ofr-blog/2025/09/11/mmf-monitor-cleared-repo-lending/",
+          "grounding": "searched"
+        },
+        {
+          "title": "Crane Data, Nov. MF Portfolio Holdings (data to 31 Oct 2026)",
+          "url": "https://cranedata.com/archives/all-articles/11598/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L5",
+      "from": "title_transfer",
+      "to": "free_reuse",
+      "statement": "Because the buyer owns repo collateral outright, reuse needs no further permission, and EU rules add disclosure and consent but no cap.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "*"
+        ],
+        "actors": [
+          "*"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.9,
+      "sources": [
+        {
+          "title": "ICMA, Frequently Asked Questions on Repo, no. 10",
+          "url": "https://www.icmagroup.org/Regulatory-Policy-and-Market-Practice/repo-and-collateral-markets/icma-ercc-publications/frequently-asked-questions-on-repo/10-what-is-rehypothecation-of-collateral/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "ESMA Single Rulebook, SFTR Article 15",
+          "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/sftr/article-15-reuse-financial-instruments",
+          "grounding": "fetched"
+        },
+        {
+          "title": "AMF, The Reuse of Assets: Regulatory and Economic Issues",
+          "url": "https://www.amf-france.org/sites/institutionnel/files/contenu_simple/rapport_etude_analyse/autres_sujets/The%20Reuse%20of%20Assets%20-%20Regulatory%20and%20Economic%20Issues.pdf",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L6",
+      "from": "free_reuse",
+      "to": "reuse_chain",
+      "statement": "Uncapped reuse shows up in the data: one estimate puts average reuse at once per security, another at 53% for the largest euro area dealers.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "EU",
+          "FR"
+        ],
+        "actors": [
+          "eu_banks",
+          "french_banks",
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.75,
+      "sources": [
+        {
+          "title": "ESRB Occasional Paper 6, collateral re-use data collection",
+          "url": "https://www.esrb.europa.eu/pub/pdf/occasional/20140923_occasional_paper_6.pdf",
+          "grounding": "searched"
+        },
+        {
+          "title": "De Nederlandsche Bank Working Paper 787, collateral re-use by dealer banks",
+          "url": "https://www.dnb.nl/media/ezklipdg/working_paper_no-787.pdf",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L7",
+      "from": "reuse_chain",
+      "to": "collateral_run",
+      "statement": "Dealers that reuse collateral to raise liquidity are exposed if the providers recall it.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "EU",
+          "FR"
+        ],
+        "actors": [
+          "dealers",
+          "eu_banks"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "contested",
+      "confidence": 0.6,
+      "sources": [
+        {
+          "title": "De Nederlandsche Bank Working Paper 787, collateral re-use by dealer banks",
+          "url": "https://www.dnb.nl/media/ezklipdg/working_paper_no-787.pdf",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L8",
+      "from": "nccbr_zero",
+      "to": "hf_zero",
+      "statement": "Zero-haircut terms are concentrated in hedge fund financing: 65% of hedge fund repo carries no haircut, and hedge funds borrow more than $1.8 trillion net.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "hedge_funds",
+          "dealers"
+        ],
+        "from": "2025-01",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "OFR Blog, Are Zero-Haircut Repos as Common as Advertised?",
+          "url": "https://www.financialresearch.gov/the-ofr-blog/2025/08/12/are-zero-haircut-repos-as-common-as-advertised/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "OFR Brief 26-03, Who Participates in Repo?",
+          "url": "https://www.financialresearch.gov/briefs/files/OFRBrief-26-03-who-participates-in-repo.pdf",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L9",
+      "from": "nccbr_zero",
+      "to": "affil_zero",
+      "statement": "About half of zero-haircut uncleared repo is between entities of the same group.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "affiliates"
+        ],
+        "from": "2025-01",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "OFR Blog, Are Zero-Haircut Repos as Common as Advertised?",
+          "url": "https://www.financialresearch.gov/the-ofr-blog/2025/08/12/are-zero-haircut-repos-as-common-as-advertised/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L10",
+      "from": "mandate",
+      "to": "to_cleared",
+      "statement": "The mandate applies whenever one party is a clearinghouse member; an estimated 77% of Treasury repo would need clearing, against 45% cleared in 2025.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "hedge_funds",
+          "money_funds",
+          "french_banks",
+          "eu_banks"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "Federal Register, SEC extension of Treasury clearing compliance dates",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+          "grounding": "searched"
+        },
+        {
+          "title": "Brookings Hutchins Center Working Paper 103, Clearing the Path for Treasury Market Resilience",
+          "url": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L11",
+      "from": "to_cleared",
+      "to": "ccp_margin",
+      "statement": "Cleared trades carry clearinghouse margin and daily marking to market.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "hedge_funds"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "Brookings Hutchins Center Working Paper 103, Clearing the Path for Treasury Market Resilience",
+          "url": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+          "grounding": "fetched"
+        },
+        {
+          "title": "Chicago Fed Letter 517, Treasury clearing and margin",
+          "url": "https://www.chicagofed.org/-/media/publications/chicago-fed-letter/2026/cfl517.pdf?sc_lang=en",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L12",
+      "from": "to_cleared",
+      "to": "netting",
+      "statement": "Clearing lets dealers net matched repo and reverse repo: up to $1.3 trillion more for primary dealers.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "french_banks",
+          "eu_banks"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "Brookings Hutchins Center Working Paper 103, Clearing the Path for Treasury Market Resilience",
+          "url": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L13",
+      "from": "mandate",
+      "to": "affil_exempt",
+      "statement": "The rule excepts certain inter-affiliate trades, and the SEC widened that relief in late 2026.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "affiliates"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "Brookings Hutchins Center Working Paper 103, Clearing the Path for Treasury Market Resilience",
+          "url": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+          "grounding": "fetched"
+        },
+        {
+          "title": "SEC press release 2026-111, exemptive relief for certain inter-affiliate and non-US repo",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L14",
+      "from": "affil_exempt",
+      "to": "residual_intragroup",
+      "statement": "If third-party trades move to clearing and intragroup trades do not, the zero-haircut repo left outside clearing will be mostly intragroup.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "affiliates"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [],
+      "origin": "scan-2026-12-08",
+      "requires": [
+        "affil_zero"
+      ]
+    },
+    {
+      "id": "L15",
+      "from": "ccp_margin",
+      "to": "hf_squeeze",
+      "statement": "Margin on cleared trades removes the zero-haircut terms hedge funds get bilaterally.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "hedge_funds",
+          "dealers"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "Chicago Fed Letter 517, Treasury clearing and margin",
+          "url": "https://www.chicagofed.org/-/media/publications/chicago-fed-letter/2026/cfl517.pdf?sc_lang=en",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-08",
+      "requires": [
+        "hf_zero"
+      ]
+    },
+    {
+      "id": "L16",
+      "from": "netting",
+      "to": "qe_withdraw",
+      "statement": "If cleared repo nets off the balance sheet, there is less to shed before a reporting date.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "french_banks",
+          "eu_banks"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "ECB Macroprudential Bulletin 2025, focus on mandatory clearing and netting",
+          "url": "https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/focus/2025/html/ecb.mpbu202501_focus01.de.html",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-08"
+    },
+    {
+      "id": "L17",
+      "from": "fr_reuse_rule",
+      "to": "fr_trillion",
+      "statement": "A France-only reuse rule has produced a hidden exposure near $1 trillion.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "FR",
+          "US"
+        ],
+        "actors": [
+          "french_banks"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "refuted",
+      "confidence": 0.01,
+      "sources": [
+        {
+          "title": "ESMA Single Rulebook, SFTR Article 15",
+          "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/sftr/article-15-reuse-financial-instruments",
+          "grounding": "fetched"
+        },
+        {
+          "title": "AMF, The Reuse of Assets: Regulatory and Economic Issues",
+          "url": "https://www.amf-france.org/sites/institutionnel/files/contenu_simple/rapport_etude_analyse/autres_sujets/The%20Reuse%20of%20Assets%20-%20Regulatory%20and%20Economic%20Issues.pdf",
+          "grounding": "fetched"
+        },
+        {
+          "title": "ICMA, Frequently Asked Questions on Repo, no. 10",
+          "url": "https://www.icmagroup.org/Regulatory-Policy-and-Market-Practice/repo-and-collateral-markets/icma-ercc-publications/frequently-asked-questions-on-repo/10-what-is-rehypothecation-of-collateral/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "french-banks-treasury-repo"
+    }
+  ]
+}

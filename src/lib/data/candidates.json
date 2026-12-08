@@ -1,0 +1,61 @@
+{
+  "updatedAt": "2026-12-08",
+  "candidates": [
+    {
+      "id": "c-residual-intragroup",
+      "foundOn": "2026-12-08",
+      "chain": [
+        "L13",
+        "L14"
+      ],
+      "requires": [
+        "L9"
+      ],
+      "headline": "After the 2027 clearing mandate, the opaque corner of US repo will be mostly banks lending to themselves.",
+      "conventional": "The clearing mandate will bring the zero-haircut bilateral repo market into the open.",
+      "claim": "Third-party trades must move to central clearing from 30 June 2027, but certain inter-affiliate trades are excepted and the SEC widened that relief in late 2026. About half of zero-haircut uncleared repo is already between affiliates. So the zero-haircut repo that remains outside clearing should become predominantly intragroup, which is the segment outsiders can see least.",
+      "bucket": "unreported",
+      "novelty": "A search found the exemption and the affiliate share discussed separately, and no source joining them.",
+      "whyUncertain": "The exemption has conditions that industry groups call hard to use, so affiliates may end up clearing anyway.",
+      "prediction": "p-residual-intragroup"
+    },
+    {
+      "id": "c-quarter-end-netting",
+      "foundOn": "2026-12-08",
+      "chain": [
+        "L10",
+        "L12",
+        "L16"
+      ],
+      "requires": [
+        "L3"
+      ],
+      "headline": "US Treasury clearing could shrink the quarter-end repo pullback by European banks.",
+      "conventional": "Quarter-end window dressing by European banks is a fixed feature of leverage reporting and only a rule change in Europe would end it.",
+      "claim": "European and French banks cut repo before reporting dates because leverage is measured at quarter-end. Central clearing lets matched repo and reverse repo net off the balance sheet. If a large share of their US Treasury repo moves into clearing in mid-2027, there is less gross balance sheet to shed, and the quarter-end contraction in their US repo should get smaller without any change to European rules.",
+      "bucket": "one-sided",
+      "novelty": "No source found tests this link. An ECB bulletin argues mandatory clearing adds little netting in the euro area, which cuts the other way.",
+      "whyUncertain": "Netting needs matched counterparties and maturities, and money fund lending is one-directional, so the benefit may be small for this business.",
+      "prediction": "p-quarter-end-netting"
+    },
+    {
+      "id": "c-hedge-fund-haircuts",
+      "foundOn": "2026-12-08",
+      "chain": [
+        "L10",
+        "L11",
+        "L15"
+      ],
+      "requires": [
+        "L8"
+      ],
+      "headline": "The clearing mandate will end most zero-haircut repo for hedge funds.",
+      "conventional": "Hedge funds finance Treasury basis trades at zero haircut and will keep doing so.",
+      "claim": "Sixty-five percent of hedge fund repo carries no haircut. From 30 June 2027 most of it must be cleared, and cleared trades carry clearinghouse margin. The share of hedge fund repo at zero haircut should fall sharply.",
+      "bucket": "drowned-out",
+      "novelty": "Low. This is an active debate among regulators and the industry; it is included because the library reaches it mechanically and it gives a clean test of the method.",
+      "whyUncertain": "Cross-margining with futures and dealers absorbing margin themselves could leave funds' effective terms unchanged.",
+      "prediction": "p-hedge-fund-haircuts"
+    }
+  ]
+}

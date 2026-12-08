@@ -5,6 +5,7 @@ import { TOPIC_CATEGORIES, SUGGESTED_BELIEFS, SynthesisResult } from '@/lib/engi
 import { ContrarianResult } from '@/lib/engine/live/contrarian-engine';
 import { BayesianVerdict } from '@/lib/types/graph';
 import { useApiKey } from '@/components/ApiKeyProvider';
+import ClaimTester from '@/components/claim/ClaimTester';
 
 interface RawEvidenceLink {
   id: string;
@@ -38,7 +39,7 @@ function formatProb(v: number): string {
   return '~0%';
 }
 
-export default function ChallengePage() {
+function HistoricalDiscovery() {
   const [belief, setBelief] = useState('');
   const [loading, setLoading] = useState(false);
   const [loadingCategory, setLoadingCategory] = useState<string | null>(null);
@@ -188,8 +189,7 @@ export default function ChallengePage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <h1 className="text-3xl font-semibold mb-2" style={{ color: 'var(--ink)' }}>Evidence-First Discovery</h1>
+    <div>
       <p className="text-sm mb-2" style={{ color: 'var(--body)' }}>
         This system gathers <strong>raw primary source evidence first</strong>, then generates hypotheses
         from the evidence, runs Bayesian inference, and surfaces what the data actually shows —
@@ -300,7 +300,7 @@ export default function ChallengePage() {
           )}
           <div className="text-xs mt-3 max-w-lg mx-auto" style={{ color: 'var(--muted)' }}>
             The system gathers primary sources first, then builds hypotheses from the evidence,
-            runs Bayesian inference, and synthesizes what the math reveals. This takes 30-60 seconds.
+            runs Bayesian inference, and synthesizes what the math reveals. This can take a few minutes.
           </div>
 
           {/* Pipeline steps */}
@@ -635,6 +635,29 @@ export default function ChallengePage() {
           {history.length} question{history.length !== 1 ? 's' : ''} analyzed this session
         </div>
       )}
+    </div>
+  );
+}
+
+type Mode = 'historical' | 'claim';
+
+export default function ChallengePage() {
+  const [mode, setMode] = useState<Mode>('historical');
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <h1 className="text-3xl font-semibold mb-4" style={{ color: 'var(--ink)' }}>Evidence-First Discovery</h1>
+      <div className="seg mb-6" role="group" aria-label="What to test">
+        <button onClick={() => setMode('historical')} aria-pressed={mode === 'historical'}>
+          Historical question
+        </button>
+        <button onClick={() => setMode('claim')} aria-pressed={mode === 'claim'}>
+          Current claim
+        </button>
+      </div>
+      {/* Both stay mounted so a run in one mode survives a look at the other. */}
+      <div hidden={mode !== 'historical'}><HistoricalDiscovery /></div>
+      <div hidden={mode !== 'claim'}><ClaimTester /></div>
     </div>
   );
 }

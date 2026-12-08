@@ -13,6 +13,9 @@ import { updatePosteriors, evidenceSensitivity, generateVerdict } from '@/lib/en
 import { callLLM, LLMProvider } from '@/lib/engine/live/llm-provider';
 import { Hypothesis, EvidenceItem } from '@/lib/types/graph';
 
+// Several model calls run back to back, so allow the full platform limit.
+export const maxDuration = 300;
+
 function parseJSON<T>(text: string): T | null {
   // Try to extract JSON from the response
   const jsonMatch = text.match(/[\[{][\s\S]*[\]}]/);

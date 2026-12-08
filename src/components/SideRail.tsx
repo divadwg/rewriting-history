@@ -26,6 +26,16 @@ export const NAV_ITEMS: { href: string; label: string; icon: ReactNode }[] = [
     ),
   },
   {
+    href: '/discover',
+    label: 'Discover',
+    icon: (
+      <>
+        <rect x="3.5" y="8.5" width="6" height="6" rx="1" />
+        <rect x="10.5" y="5.5" width="6" height="6" rx="1" />
+      </>
+    ),
+  },
+  {
     href: '/results',
     label: 'Results',
     icon: <path d="M5.5 3.5h9v13l-4.5-3.2-4.5 3.2z" />,

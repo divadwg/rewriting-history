@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { StoredResult } from '@/lib/storage/results';
+import type { ClaimTestResult } from '@/lib/engine/live/claim-engine';
+import ClaimResultView from '@/components/claim/ClaimResultView';
 
 function formatProb(v: number): string {
   if (v > 0.01) return `${(v * 100).toFixed(1)}%`;
@@ -58,7 +60,7 @@ export default function ResultClient({ result }: { result: StoredResult }) {
       <div className="flex items-start justify-between gap-4 mb-2">
         <div>
           <div className="text-xs font-mono mb-1" style={{ color: 'var(--muted)' }}>
-            {result.type === 'live' ? 'Article Verification' : 'Evidence-First Discovery'}
+            {result.type === 'live' ? 'Article Verification' : d.pipeline === 'claim-test' ? 'Claim Test' : 'Evidence-First Discovery'}
             {' '}&middot;{' '}
             {new Date(result.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
           </div>
@@ -75,7 +77,9 @@ export default function ResultClient({ result }: { result: StoredResult }) {
 
       <ShareBar id={result.id} title={result.title} />
 
-      {result.type === 'live' ? <LiveResultDisplay data={d} /> : <ChallengeResultDisplay data={d} />}
+      {result.type === 'live' ? <LiveResultDisplay data={d} />
+        : d.pipeline === 'claim-test' ? <ClaimResultView result={d as unknown as ClaimTestResult} />
+        : <ChallengeResultDisplay data={d} />}
     </div>
   );
 }

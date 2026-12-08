@@ -1,0 +1,563 @@
+{
+  "id": "french-banks-treasury-repo",
+  "type": "challenge",
+  "title": "French banks are big in US Treasury repo, but the public record does not support a France-only reuse rule, a $1 trillion gap or forced T-bill buying.",
+  "createdAt": "2026-12-08T00:00:00.000Z",
+  "data": {
+    "pipeline": "claim-test",
+    "claim": "The conventional view is that the US Treasury bill and repo market is functioning normally. The contrarian view is that French banks carry an underappreciated exposure of around $1 trillion, because French rules allow the same Treasury collateral to be reused many times in non-centrally cleared bilateral repo, and a rule change would force them to buy large amounts of T-bills.",
+    "decomposition": {
+      "conventionalView": "The US Treasury bill and repo market is working normally, and foreign dealers, French banks among them, are ordinary intermediaries in it.",
+      "contrarianClaim": "French banks carry a hidden exposure of about $1 trillion built on reusing the same Treasury collateral many times in non-centrally cleared bilateral repo, made possible by a rule peculiar to France, and a rule change would force them to buy Treasury bills outright.",
+      "subClaims": [
+        {
+          "id": "s1",
+          "statement": "French banks are among the largest foreign intermediaries in US Treasury repo.",
+          "kind": "fact",
+          "necessary": true,
+          "checkAgainst": [
+            "SEC N-MFP money fund filings",
+            "OFR Money Market Fund Monitor",
+            "Crane Data monthly holdings"
+          ],
+          "killCondition": "Money fund filings show French banks are minor repo counterparties."
+        },
+        {
+          "id": "s2",
+          "statement": "A large part of that French activity runs through non-centrally cleared bilateral repo at little or no haircut, much of it between related entities.",
+          "kind": "fact",
+          "necessary": true,
+          "checkAgainst": [
+            "OFR non-centrally cleared bilateral repo collection",
+            "FR 2052a and FOCUS reports",
+            "bank Pillar 3 reports"
+          ],
+          "killCondition": "OFR data by dealer nationality show French dealers mostly use cleared or tri-party repo with standard haircuts."
+        },
+        {
+          "id": "s3",
+          "statement": "French law or regulation permits reuse of repo collateral in ways that the US and other major jurisdictions do not.",
+          "kind": "legal",
+          "necessary": true,
+          "checkAgainst": [
+            "Code monétaire et financier L.211-38",
+            "EU SFTR Article 15",
+            "SEC Rule 15c3-3",
+            "AMF and ICMA guidance"
+          ],
+          "killCondition": "The reuse rules that apply to French banks are EU-wide, or repo collateral is freely reusable everywhere."
+        },
+        {
+          "id": "s4",
+          "statement": "The resulting French exposure or collateral funding gap is on the order of $1 trillion.",
+          "kind": "magnitude",
+          "necessary": true,
+          "checkAgainst": [
+            "BNP Paribas, Crédit Agricole and Société Générale Pillar 3 encumbrance tables",
+            "EBA transparency exercise",
+            "OFR repo totals"
+          ],
+          "killCondition": "Disclosed gross US repo books or collateral reuse figures for French banks total far less than $1 trillion."
+        },
+        {
+          "id": "s5",
+          "statement": "A rule change, such as the SEC Treasury clearing mandate, would force French banks to buy large amounts of Treasury bills outright.",
+          "kind": "mechanism",
+          "necessary": false,
+          "checkAgainst": [
+            "SEC Treasury clearing rule and compliance dates",
+            "FICC margin rules",
+            "analysis of the mandate by regulators and researchers"
+          ],
+          "killCondition": "The rule changes in view alter margin, netting or leverage reporting but create no requirement to hold bills outright."
+        }
+      ]
+    },
+    "subClaims": [
+      {
+        "subClaim": {
+          "id": "s1",
+          "statement": "French banks are among the largest foreign intermediaries in US Treasury repo.",
+          "kind": "fact",
+          "necessary": true,
+          "checkAgainst": [
+            "SEC N-MFP money fund filings",
+            "OFR Money Market Fund Monitor",
+            "Crane Data monthly holdings"
+          ],
+          "killCondition": "Money fund filings show French banks are minor repo counterparties."
+        },
+        "prior": 0.6,
+        "priorReason": "A pattern in public filings that has been reported for a decade.",
+        "posterior": 0.9252588334830657,
+        "status": "supported",
+        "stability": 1,
+        "priorSweep": [
+          {
+            "prior": 0.2,
+            "posterior": 0.6735494685511828
+          },
+          {
+            "prior": 0.5,
+            "posterior": 0.8919270012233728
+          },
+          {
+            "prior": 0.8,
+            "posterior": 0.9705986296058658
+          }
+        ],
+        "evidence": [
+          {
+            "id": "s1-e1",
+            "subClaimId": "s1",
+            "fact": "At end-October 2026 BNP Paribas was the fifth-largest repo counterparty of US taxable money funds and Crédit Agricole the ninth. France-affiliated issuers were the third-largest country exposure after the US and Canada.",
+            "source": "Crane Data, Nov. MF Portfolio Holdings",
+            "date": "2026-11-12",
+            "sourceUrl": "https://cranedata.com/archives/all-articles/11598/",
+            "dataPoint": "BNP Paribas $140.7bn repo (5.1%); Crédit Agricole $69.7bn (2.5%); France total $332.1bn (4.0%)",
+            "direction": "supports",
+            "sourceReliability": 0.75,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.75,
+            "pTrue": 0.9,
+            "pFalse": 0.15
+          },
+          {
+            "id": "s1-e2",
+            "subClaimId": "s1",
+            "fact": "A 2016 analysis of OFR data found that, leaving out the Federal Reserve, the three largest Treasury repo counterparties of US money funds were French banks.",
+            "source": "Risk.net, L’exception française: why French banks dominate US repo trading",
+            "date": "2016",
+            "sourceUrl": "https://www.risk.net/derivatives/2469133/lexception-francaise-why-french-banks-dominate-us-repo-trading",
+            "dataPoint": null,
+            "direction": "supports",
+            "sourceReliability": 0.6,
+            "grounding": "searched",
+            "admitted": true,
+            "weight": 0.6,
+            "pTrue": 0.8,
+            "pFalse": 0.35
+          },
+          {
+            "id": "s1-e3",
+            "subClaimId": "s1",
+            "fact": "By end-2022 RBC and JP Morgan had overtaken BNP Paribas, which ranked third among money fund repo dealers.",
+            "source": "Risk.net, RBC, JP Morgan become top MMF repo dealers",
+            "date": "2023",
+            "sourceUrl": "https://www.risk.net/risk-quantum/7955899/rbc-jp-morgan-become-top-mmf-repo-dealers",
+            "dataPoint": null,
+            "direction": "supports",
+            "sourceReliability": 0.6,
+            "grounding": "searched",
+            "admitted": true,
+            "weight": 0.6,
+            "pTrue": 0.75,
+            "pFalse": 0.4
+          }
+        ],
+        "gaps": [
+          "A current French share of all US Treasury repo, beyond the money fund channel."
+        ]
+      },
+      {
+        "subClaim": {
+          "id": "s2",
+          "statement": "A large part of that French activity runs through non-centrally cleared bilateral repo at little or no haircut, much of it between related entities.",
+          "kind": "fact",
+          "necessary": true,
+          "checkAgainst": [
+            "OFR non-centrally cleared bilateral repo collection",
+            "FR 2052a and FOCUS reports",
+            "bank Pillar 3 reports"
+          ],
+          "killCondition": "OFR data by dealer nationality show French dealers mostly use cleared or tri-party repo with standard haircuts."
+        },
+        "prior": 0.35,
+        "priorReason": "Plausible for any large dealer, but the claim is specific about segment, haircut and counterparties.",
+        "posterior": 0.47906281009916696,
+        "status": "contested",
+        "stability": 1,
+        "priorSweep": [
+          {
+            "prior": 0.2,
+            "posterior": 0.2992120314364482
+          },
+          {
+            "prior": 0.5,
+            "posterior": 0.6307047643828636
+          },
+          {
+            "prior": 0.8,
+            "posterior": 0.8723095983820571
+          }
+        ],
+        "evidence": [
+          {
+            "id": "s2-e1",
+            "subClaimId": "s2",
+            "fact": "Non-centrally cleared bilateral repo averaged $5.0 trillion of a $12.6 trillion US repo market in Q3 2025. The new data include repos with foreign counterparties, with no breakdown by nationality.",
+            "source": "OFR Blog, Sizing the U.S. Repo Market",
+            "date": "2025-12-04",
+            "sourceUrl": "https://www.financialresearch.gov/the-ofr-blog/2025/12/04/sizing-us-repo-market/",
+            "dataPoint": "NCCBR $5.0tn of $12.6tn; 61.8% backed by Treasuries",
+            "direction": "neutral",
+            "sourceReliability": 0.9,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.9,
+            "pTrue": 0.6,
+            "pFalse": 0.55
+          },
+          {
+            "id": "s2-e2",
+            "subClaimId": "s2",
+            "fact": "In the first five months of 2025, 56% of outstanding non-centrally cleared repo had a zero haircut, and about half of zero-haircut trades were between affiliated entities.",
+            "source": "OFR Blog, Are Zero-Haircut Repos as Common as Advertised?",
+            "date": "2025-08-12",
+            "sourceUrl": "https://www.financialresearch.gov/the-ofr-blog/2025/08/12/are-zero-haircut-repos-as-common-as-advertised/",
+            "dataPoint": "56% zero haircut; 42% excluding affiliates",
+            "direction": "supports",
+            "sourceReliability": 0.9,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.9,
+            "pTrue": 0.7,
+            "pFalse": 0.5
+          },
+          {
+            "id": "s2-e3",
+            "subClaimId": "s2",
+            "fact": "Five primary dealers affiliated with global systemically important banks consistently trade repo with their own affiliates. The dealers are not named and no nationality is given.",
+            "source": "Brookings Hutchins Center Working Paper 103, Clearing the Path for Treasury Market Resilience",
+            "date": "2026-02",
+            "sourceUrl": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+            "dataPoint": "$370bn borrowed from and $250bn lent to affiliates, March 2025",
+            "direction": "neutral",
+            "sourceReliability": 0.8,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.8,
+            "pTrue": 0.6,
+            "pFalse": 0.5
+          }
+        ],
+        "gaps": [
+          "OFR non-centrally cleared repo volumes by dealer nationality. The OFR brief \"Who Participates in Repo?\" groups foreign banks with other non-G-SIB banks and gives no country split.",
+          "Haircuts on French dealers’ bilateral repo specifically."
+        ]
+      },
+      {
+        "subClaim": {
+          "id": "s3",
+          "statement": "French law or regulation permits reuse of repo collateral in ways that the US and other major jurisdictions do not.",
+          "kind": "legal",
+          "necessary": true,
+          "checkAgainst": [
+            "Code monétaire et financier L.211-38",
+            "EU SFTR Article 15",
+            "SEC Rule 15c3-3",
+            "AMF and ICMA guidance"
+          ],
+          "killCondition": "The reuse rules that apply to French banks are EU-wide, or repo collateral is freely reusable everywhere."
+        },
+        "prior": 0.15,
+        "priorReason": "Collateral law in the EU is harmonised, so a rule unique to one member state would be unusual.",
+        "posterior": 0.009413731810262053,
+        "status": "refuted",
+        "stability": 1,
+        "priorSweep": [
+          {
+            "prior": 0.2,
+            "posterior": 0.01328401500013177
+          },
+          {
+            "prior": 0.5,
+            "posterior": 0.05109963504520192
+          },
+          {
+            "prior": 0.8,
+            "posterior": 0.17722945827020828
+          }
+        ],
+        "evidence": [
+          {
+            "id": "s3-e1",
+            "subClaimId": "s3",
+            "fact": "The EU rule on collateral reuse requires written risk disclosure and the provider’s consent and sets no quantitative cap. It applies to counterparties across the EU and leaves room only for stricter national law.",
+            "source": "ESMA Interactive Single Rulebook, SFTR Article 15",
+            "date": "2016",
+            "sourceUrl": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/sftr/article-15-reuse-financial-instruments",
+            "dataPoint": null,
+            "direction": "contradicts",
+            "sourceReliability": 0.9,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.9,
+            "pTrue": 0.25,
+            "pFalse": 0.75
+          },
+          {
+            "id": "s3-e2",
+            "subClaimId": "s3",
+            "fact": "The French markets regulator describes France as having strict rules on rehypothecation. The French right of use derives from the EU collateral directive, and the study contrasts the US 140% cap with the absence of a cap in the UK, not in France.",
+            "source": "AMF, The Reuse of Assets: Regulatory and Economic Issues",
+            "date": "2016-11-09",
+            "sourceUrl": "https://www.amf-france.org/sites/institutionnel/files/contenu_simple/rapport_etude_analyse/autres_sujets/The%20Reuse%20of%20Assets%20-%20Regulatory%20and%20Economic%20Issues.pdf",
+            "dataPoint": null,
+            "direction": "contradicts",
+            "sourceReliability": 0.8,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.8,
+            "pTrue": 0.15,
+            "pFalse": 0.7
+          },
+          {
+            "id": "s3-e3",
+            "subClaimId": "s3",
+            "fact": "In a repo the buyer owns the collateral outright and can dispose of it freely in any jurisdiction. The US 140% limit applies to prime brokers rehypothecating client assets, not to repo. No French exception is mentioned.",
+            "source": "ICMA, Frequently Asked Questions on Repo, no. 10",
+            "date": "",
+            "sourceUrl": "https://www.icmagroup.org/Regulatory-Policy-and-Market-Practice/repo-and-collateral-markets/icma-ercc-publications/frequently-asked-questions-on-repo/10-what-is-rehypothecation-of-collateral/",
+            "dataPoint": null,
+            "direction": "contradicts",
+            "sourceReliability": 0.6,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.6,
+            "pTrue": 0.3,
+            "pFalse": 0.7
+          },
+          {
+            "id": "s3-e4",
+            "subClaimId": "s3",
+            "fact": "The regulatory difference that reporting has tied to French banks’ large US repo books is leverage ratio measurement at quarter-end instead of a daily average, not a collateral reuse rule.",
+            "source": "Risk.net, L’exception française: why French banks dominate US repo trading",
+            "date": "2016",
+            "sourceUrl": "https://www.risk.net/derivatives/2469133/lexception-francaise-why-french-banks-dominate-us-repo-trading",
+            "dataPoint": null,
+            "direction": "contradicts",
+            "sourceReliability": 0.6,
+            "grounding": "searched",
+            "admitted": true,
+            "weight": 0.6,
+            "pTrue": 0.35,
+            "pFalse": 0.65
+          }
+        ],
+        "gaps": [
+          "Any French statute, ACPR rule or Banque de France provision treating reuse between related entities more leniently than elsewhere.",
+          "The current official text of Code monétaire et financier L.211-38 on Légifrance was not opened."
+        ]
+      },
+      {
+        "subClaim": {
+          "id": "s4",
+          "statement": "The resulting French exposure or collateral funding gap is on the order of $1 trillion.",
+          "kind": "magnitude",
+          "necessary": true,
+          "checkAgainst": [
+            "BNP Paribas, Crédit Agricole and Société Générale Pillar 3 encumbrance tables",
+            "EBA transparency exercise",
+            "OFR repo totals"
+          ],
+          "killCondition": "Disclosed gross US repo books or collateral reuse figures for French banks total far less than $1 trillion."
+        },
+        "prior": 0.1,
+        "priorReason": "A very large exposure that has gone unnoticed in a heavily reported market is rare.",
+        "posterior": 0.040051230364994354,
+        "status": "refuted",
+        "stability": 1,
+        "priorSweep": [
+          {
+            "prior": 0.2,
+            "posterior": 0.08581883110351074
+          },
+          {
+            "prior": 0.5,
+            "posterior": 0.2729918102456927
+          },
+          {
+            "prior": 0.8,
+            "posterior": 0.6003199507429784
+          }
+        ],
+        "evidence": [
+          {
+            "id": "s4-e1",
+            "subClaimId": "s4",
+            "fact": "US taxable money funds held $288bn of paper and repo from the three large French banks combined at end-October 2026, against total France-affiliated exposure of $332bn.",
+            "source": "Crane Data, Nov. MF Portfolio Holdings",
+            "date": "2026-11-12",
+            "sourceUrl": "https://cranedata.com/archives/all-articles/11598/",
+            "dataPoint": "BNP Paribas $151.2bn; Crédit Agricole $89.6bn; Société Générale $47.4bn",
+            "direction": "neutral",
+            "sourceReliability": 0.75,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.75,
+            "pTrue": 0.5,
+            "pFalse": 0.6
+          },
+          {
+            "id": "s4-e2",
+            "subClaimId": "s4",
+            "fact": "Repo between affiliates at the five G-SIB-linked primary dealers that do it totals a few hundred billion dollars across all nationalities, and all primary dealer repo totals $6.07 trillion.",
+            "source": "Brookings Hutchins Center Working Paper 103",
+            "date": "2026-02",
+            "sourceUrl": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+            "dataPoint": "$370bn inter-affiliate borrowing; $6.07tn primary dealer repo, Dec 2025",
+            "direction": "contradicts",
+            "sourceReliability": 0.8,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.8,
+            "pTrue": 0.25,
+            "pFalse": 0.6
+          },
+          {
+            "id": "s4-e3",
+            "subClaimId": "s4",
+            "fact": "The whole non-centrally cleared bilateral segment is $5.0 trillion, so a $1 trillion French position would be about a fifth of it.",
+            "source": "OFR Blog, Sizing the U.S. Repo Market",
+            "date": "2025-12-04",
+            "sourceUrl": "https://www.financialresearch.gov/the-ofr-blog/2025/12/04/sizing-us-repo-market/",
+            "dataPoint": "$5.0tn",
+            "direction": "neutral",
+            "sourceReliability": 0.9,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.9,
+            "pTrue": 0.5,
+            "pFalse": 0.5
+          },
+          {
+            "id": "s4-e4",
+            "subClaimId": "s4",
+            "fact": "BNP Paribas, the largest French bank, reported total leverage exposure of €2.6 trillion at end-June 2025. The template does not split out repo by currency or location.",
+            "source": "EBA 2025 EU-wide Transparency Exercise, BNP Paribas",
+            "date": "2025-06-30",
+            "sourceUrl": "https://www.eba.europa.eu/assets/TE2025/Banks_individuals_results/883401/FR_R0MUWSFPU8MPRO8K5P83_TR_2025.pdf",
+            "dataPoint": "€2,604,850m leverage exposure",
+            "direction": "neutral",
+            "sourceReliability": 0.9,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.9,
+            "pTrue": 0.45,
+            "pFalse": 0.55
+          }
+        ],
+        "gaps": [
+          "Gross US dollar repo and reverse repo books of BNP Paribas, Crédit Agricole and Société Générale.",
+          "Pillar 3 encumbrance tables showing collateral received and reused. The documents were located but not read.",
+          "Any published source stating a figure near $1 trillion for French banks."
+        ]
+      },
+      {
+        "subClaim": {
+          "id": "s5",
+          "statement": "A rule change, such as the SEC Treasury clearing mandate, would force French banks to buy large amounts of Treasury bills outright.",
+          "kind": "mechanism",
+          "necessary": false,
+          "checkAgainst": [
+            "SEC Treasury clearing rule and compliance dates",
+            "FICC margin rules",
+            "analysis of the mandate by regulators and researchers"
+          ],
+          "killCondition": "The rule changes in view alter margin, netting or leverage reporting but create no requirement to hold bills outright."
+        },
+        "prior": 0.15,
+        "priorReason": "Rule changes of this kind usually alter margin or capital costs and seldom compel outright purchases.",
+        "posterior": 0.047477174435367614,
+        "status": "refuted",
+        "stability": 1,
+        "priorSweep": [
+          {
+            "prior": 0.2,
+            "posterior": 0.06595460614152203
+          },
+          {
+            "prior": 0.5,
+            "posterior": 0.2202407489968792
+          },
+          {
+            "prior": 0.8,
+            "posterior": 0.5304697986577183
+          }
+        ],
+        "evidence": [
+          {
+            "id": "s5-e1",
+            "subClaimId": "s5",
+            "fact": "The SEC extended the Treasury clearing compliance dates by a year. Eligible repo must be centrally cleared from 30 June 2027.",
+            "source": "Federal Register, 4 March 2025, SEC Treasury clearing compliance date extension",
+            "date": "2025-03-04",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+            "dataPoint": "Cash: 31 Dec 2026; repo: 30 June 2027",
+            "direction": "neutral",
+            "sourceReliability": 0.9,
+            "grounding": "searched",
+            "admitted": true,
+            "weight": 0.6,
+            "pTrue": 0.6,
+            "pFalse": 0.55
+          },
+          {
+            "id": "s5-e2",
+            "subClaimId": "s5",
+            "fact": "The clearing mandate applies when one party is a clearinghouse member and exempts certain inter-affiliate trades. Its described effects on dealers are margin requirements and up to $1.3 trillion of extra balance sheet netting. Nothing in it obliges anyone to buy Treasuries outright.",
+            "source": "Brookings Hutchins Center Working Paper 103",
+            "date": "2026-02",
+            "sourceUrl": "https://www.brookings.edu/wp-content/uploads/2026/02/WP103_Feb.-2026.pdf",
+            "dataPoint": "up to $1.3tn additional netting",
+            "direction": "contradicts",
+            "sourceReliability": 0.8,
+            "grounding": "fetched",
+            "admitted": true,
+            "weight": 0.8,
+            "pTrue": 0.2,
+            "pFalse": 0.7
+          },
+          {
+            "id": "s5-e3",
+            "subClaimId": "s5",
+            "fact": "The rule change that reporting identified as a threat to French repo books was a move to daily-average leverage reporting, which would make the banks shrink their books. French banks already shed up to 80% of repo balances at quarter-end.",
+            "source": "Risk.net, Can US money funds rely on French banks for repo liquidity?",
+            "date": "2016",
+            "sourceUrl": "https://www.risk.net/derivatives/2469510/can-us-money-funds-rely-french-banks-repo-liquidity",
+            "dataPoint": "up to 80% shed at quarter-end",
+            "direction": "contradicts",
+            "sourceReliability": 0.6,
+            "grounding": "searched",
+            "admitted": true,
+            "weight": 0.6,
+            "pTrue": 0.3,
+            "pFalse": 0.6
+          }
+        ],
+        "gaps": [
+          "Any regulator or industry analysis estimating forced Treasury bill purchases by foreign banks under the clearing mandate."
+        ]
+      }
+    ],
+    "synthesis": {
+      "headline": "French banks are big in US Treasury repo, but the public record does not support a France-only reuse rule, a $1 trillion gap or forced T-bill buying.",
+      "overallRead": "The starting point holds: money fund filings show BNP Paribas and Crédit Agricole among the ten largest repo counterparties, as French banks have been for a decade. Whether that business sits in opaque bilateral repo at zero haircut is open, because the OFR publishes no split by dealer nationality. The legal core of the claim fails on the sources read: reuse of repo collateral follows from title transfer everywhere, the governing rule is EU-wide, and the French regulator describes its own regime as strict. The $1 trillion figure and the forced-purchase mechanism found no support, but those two results lean on low starting priors and thin evidence, so read them as unsupported, not disproved.",
+      "weakestLink": "s3",
+      "whatIsNew": "The 'related entities' detail in the claim matches something real that is not French: about half of zero-haircut bilateral repo is between affiliates of the same group, and the SEC clearing mandate exempts certain inter-affiliate trades. The documented French peculiarity is different again: leverage is measured at quarter-end, which lets French banks run large repo books between reporting dates.",
+      "nextData": [
+        "OFR non-centrally cleared bilateral repo data by parent nationality of the dealer: ask whether French-parented dealers' share of the $5.0 trillion segment is anywhere near a fifth.",
+        "Pillar 3 encumbrance tables (templates AE2 and AE3) for BNP Paribas, Crédit Agricole and Société Générale: collateral received, and how much of it has been reused.",
+        "FR Y-7Q and FOCUS reports for the French banks' US broker-dealers: gross repo and reverse repo, and the share with affiliates.",
+        "N-MFP filings around quarter-end dates: how far French repo balances fall, which measures the leverage-reporting effect directly.",
+        "The inter-affiliate exemption in the final SEC clearing rule: which French intragroup trades stay outside clearing after 30 June 2027."
+      ],
+      "confidenceNote": "Moderate on the legal finding, which rests on a regulator's rulebook and the French regulator's own study, though the study dates from 2016. Low on magnitude and mechanism: no source gave French banks' gross repo books, three sources were seen only as search results behind a paywall, and the priors and likelihoods were set by the same model that gathered the evidence."
+    },
+    "sourcesTracked": true,
+    "model": "claude-fable-5-2 (run from the command line)",
+    "testedAt": "2026-12-08T00:00:00.000Z"
+  }
+}
