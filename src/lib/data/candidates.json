@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-14",
   "candidates": [
     {
       "id": "c-residual-intragroup",
@@ -56,6 +56,59 @@
       "novelty": "Low. This is an active debate among regulators and the industry; it is included because the library reaches it mechanically and it gives a clean test of the method.",
       "whyUncertain": "Cross-margining with futures and dealers absorbing margin themselves could leave funds' effective terms unchanged.",
       "prediction": "p-hedge-fund-haircuts"
+    },
+    {
+      "id": "c-stablecoin-hedge-fund-funding",
+      "foundOn": "2026-12-14",
+      "chain": [
+        "L21",
+        "L19",
+        "L20"
+      ],
+      "requires": [
+        "L18"
+      ],
+      "headline": "Stablecoin reserve rules will push more issuer cash into cleared repo, where the borrowers are mostly hedge funds.",
+      "conventional": "Reserve rules make stablecoins safe by confining them to Treasury bills and overnight Treasury repo, so the main spillover is extra demand for bills.",
+      "claim": "The OCC's final rule, effective 18 January 2027, caps a stablecoin issuer's exposure to any one counterparty at 40% of reserves but leaves centrally cleared repo outside the cap. The fund that holds most USDC reserves already places most of its repo through FICC-sponsored trades, and the New York Fed says the cash in those trades generally reaches borrowers such as hedge funds. If the rule strengthens that preference, stablecoin reserves become a larger overnight funding source for leveraged Treasury positions, and a redemption wave would withdraw it.",
+      "bucket": "drowned-out",
+      "novelty": "Partly known. The New York Fed documented the shift into sponsored repo for one issuer in July 2026, and a CFA Institute blog called stablecoin repo a fragile funding link in 2025. A search found no source connecting the cleared-repo exclusion in the OCC rule to that shift.",
+      "whyUncertain": "The evidence is one issuer's fund. The shift to sponsored repo began before the rule and may already be complete, the cap may not bind on reserves held through a money fund, and stablecoin reserves are small next to money funds as a whole.",
+      "prediction": "p-crf-ficc-share"
+    },
+    {
+      "id": "c-sofr-volume-undershoot",
+      "foundOn": "2026-12-14",
+      "chain": [
+        "L25",
+        "L26"
+      ],
+      "requires": [
+        "L24"
+      ],
+      "headline": "The clearing mandate will add less volume to SOFR than the OFR's $500 billion estimate.",
+      "conventional": "From 30 June 2027 about $500 billion a day of newly cleared repo joins SOFR, widening the base of the benchmark.",
+      "claim": "The OFR's estimate, published 20 October 2026, already leaves out inter-affiliate repo. Ten days later the SEC described relief that also excludes repo with certain non-US counterparties below set thresholds. Trades that stay uncleared do not enter SOFR. Average SOFR volume has been flat at about $3.0 to $3.3 trillion through 2026, so adding $500 billion would put it near $3.7 trillion in July 2027. The exemptions should leave it short of that.",
+      "bucket": "unreported",
+      "novelty": "The OFR itself says its figure is not a forecast. A search found no source revising the estimate for the cross-border relief.",
+      "whyUncertain": "SOFR volume grew by about $500 billion a year in 2024 and 2025 without any mandate, so trend growth could carry it past the threshold. The size of the exempted cross-border book is not public. A delay to the mandate would make the prediction true for a reason other than the one given here.",
+      "prediction": "p-sofr-volume-july-2027"
+    },
+    {
+      "id": "c-year-end-srf-record",
+      "foundOn": "2026-12-14",
+      "chain": [
+        "L3",
+        "L23"
+      ],
+      "requires": [],
+      "headline": "Year-end borrowing from the Fed's repo facility will top the 2025 record.",
+      "conventional": "The Fed's bill purchases and the uncapped repo facility have contained reporting-date funding pressure.",
+      "claim": "Repo books built up between reporting dates are run down before them, and the cash shortfall shows up as borrowing from the Fed's standing repo operations. An ordinary month-end on 30 November 2026 drew $41.7 billion, the third-largest day on record, with general collateral repo trading above the facility rate. Year-end balance sheet cuts are larger than month-end ones, so 31 December 2026 should exceed the $75 billion drawn a year earlier.",
+      "bucket": "drowned-out",
+      "novelty": "Low. Funding desks watch year-end closely, and the article reporting the November draw names the 2025 record as the benchmark. No published forecast of the year-end figure turned up. It is included because it resolves within weeks and tests the reporting-date blocks.",
+      "whyUncertain": "The November draw coincided with about $82 billion of Treasury settlements, which may not recur on 31 December. The Fed is buying bills to add reserves, and borrowers who prepare early can fund in the market instead.",
+      "prediction": "p-srf-year-end-2026"
     }
   ]
 }

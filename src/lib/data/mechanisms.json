@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-14",
   "terms": [
     {
       "id": "qe_leverage",
@@ -105,6 +105,46 @@
       "id": "fr_trillion",
       "label": "French banks carry a collateral funding gap near $1 trillion",
       "kind": "quantity"
+    },
+    {
+      "id": "sc_reserves",
+      "label": "Dollar stablecoin reserves are held in short Treasury bills, repo and government money funds",
+      "kind": "quantity"
+    },
+    {
+      "id": "sc_reserve_rule",
+      "label": "OCC stablecoin rule: centrally cleared repo is outside the 40% single-counterparty cap on reserves",
+      "kind": "rule"
+    },
+    {
+      "id": "hf_cleared_funding",
+      "label": "Sponsored cleared repo passes money fund cash to hedge funds and other leveraged borrowers",
+      "kind": "market_state"
+    },
+    {
+      "id": "sc_run_funding",
+      "label": "A stablecoin redemption wave withdraws overnight repo funding from leveraged borrowers",
+      "kind": "event"
+    },
+    {
+      "id": "bill_yields",
+      "label": "Short-dated Treasury bill yields",
+      "kind": "quantity"
+    },
+    {
+      "id": "srf_draw",
+      "label": "Borrowing from the Fed's standing repo operations",
+      "kind": "quantity"
+    },
+    {
+      "id": "sofr_volume",
+      "label": "Transaction volume underlying SOFR",
+      "kind": "quantity"
+    },
+    {
+      "id": "xborder_exempt",
+      "label": "Repo with certain non-US counterparties is exempt from clearing below set thresholds",
+      "kind": "rule"
     }
   ],
   "links": [
@@ -660,6 +700,299 @@
         }
       ],
       "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L18",
+      "from": "sc_reserves",
+      "to": "mmf_to_ficc",
+      "statement": "The money fund that holds about 86% of USDC's reserves kept 69% of its assets in repo in 2026, and FICC-sponsored trades were 77% of that repo book by the fourth quarter of 2025. The evidence covers one issuer.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "stablecoin_issuers",
+          "money_funds"
+        ],
+        "from": "2024-10",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "New York Fed Liberty Street Economics, Stablecoins and (Non)Crypto Shocks: A 2026 Update (31 Jul 2026)",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/stablecoins-and-noncrypto-shocks-a-2026-update/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L19",
+      "from": "mmf_to_ficc",
+      "to": "hf_cleared_funding",
+      "statement": "Cash lent through FICC-sponsored repo generally ends up with entities that have a net demand for funding, such as hedge funds.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "hedge_funds",
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "New York Fed Liberty Street Economics, Stablecoins and (Non)Crypto Shocks: A 2026 Update (31 Jul 2026)",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/stablecoins-and-noncrypto-shocks-a-2026-update/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "BIS Quarterly Review, Money market funds, other non-bank financial institutions and sponsored cleared repo",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2312z.htm",
+          "grounding": "searched"
+        },
+        {
+          "title": "OFR Blog, MMF Monitor Shows Shift to Cleared Repo Lending",
+          "url": "https://www.financialresearch.gov/the-ofr-blog/2025/09/11/mmf-monitor-cleared-repo-lending/",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L20",
+      "from": "hf_cleared_funding",
+      "to": "sc_run_funding",
+      "statement": "If stablecoin reserves are lent overnight through sponsored repo, heavy redemptions would pull that funding from the borrowers at the other end.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "hedge_funds",
+          "stablecoin_issuers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "CFA Institute Enterprising Investor, Stablecoins and Treasuries: a fragile funding link investors can't ignore",
+          "url": "https://blogs.cfainstitute.org/investor/2025/08/28/stablecoins-and-treasuries-a-fragile-funding-link-investors-cant-ignore",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-14",
+      "requires": [
+        "sc_reserves"
+      ]
+    },
+    {
+      "id": "L21",
+      "from": "sc_reserve_rule",
+      "to": "mmf_to_ficc",
+      "statement": "The OCC's final rule limits reverse repo in reserves to overnight, overcollateralised trades and caps exposure to one counterparty at 40%, but leaves centrally cleared repo outside the cap. That should favour cleared repo for reserve cash. The rule is documented; the effect on behaviour is inferred.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "stablecoin_issuers",
+          "money_funds"
+        ],
+        "from": "2027-01",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "Gibson Dunn, The GENIUS Act: OCC Finalizes Its Payment Stablecoin Framework",
+          "url": "https://www.gibsondunn.com/the-genius-act-occ-finalizes-its-payment-stablecoin-framework/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "Ledger Insights, OCC relaxes reserve and yield rules in final GENIUS Act stablecoin regulations (21 Oct 2026)",
+          "url": "https://www.ledgerinsights.com/occ-relaxes-reserve-and-yield-rules-in-final-genius-act-stablecoin-regulations/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L22",
+      "from": "sc_reserves",
+      "to": "bill_yields",
+      "statement": "Stablecoin inflows lower three-month bill yields: about 2.5 to 3.5 basis points for a $3.5 billion inflow, rising to 5 to 8 when bills are scarce and not significant when supply is ample.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "stablecoin_issuers"
+        ],
+        "from": "2021-01",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.7,
+      "sources": [
+        {
+          "title": "BIS Working Paper 1270, Stablecoins and safe asset prices",
+          "url": "https://www.bis.org/publ/work1270.htm",
+          "grounding": "searched"
+        },
+        {
+          "title": "Banque de France, Stablecoins and safe asset prices (revised February 2026)",
+          "url": "https://www.banque-france.fr/system/files/2026-02/Stablecoins-and-safe-asset-prices.pdf",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L23",
+      "from": "qe_withdraw",
+      "to": "srf_draw",
+      "statement": "When balance sheets shrink at reporting dates, repo rates rise and borrowing from the Fed's standing repo operations jumps: $75 billion on 31 December 2025, a record, and $41.7 billion on 30 November 2026.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers"
+        ],
+        "from": "2021-07",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "New York Fed Teller Window, How Monetary Policy Tools Helped Limit Money Market Pressures at Year-End (16 Jan 2026)",
+          "url": "https://tellerwindow.newyorkfed.org/2026/01/16/how-monetary-policy-tools-helped-limit-money-market-pressures-at-year-end",
+          "grounding": "fetched"
+        },
+        {
+          "title": "24/7 Wall St, Banks Just Pulled $65 Billion From the Fed's Standing Repo Facility in 2 Days (1 Dec 2026)",
+          "url": "https://247wallst.com/investing/2026/12/01/banks-just-pulled-65-billion-from-the-feds-standing-repo-facility-in-2-days/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L24",
+      "from": "to_cleared",
+      "to": "sofr_volume",
+      "statement": "The OFR estimates the mandate would bring about $500 billion a day of newly cleared repo into SOFR, moving the rate by about 1 basis point. The estimate assumes no change in behaviour.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "hedge_funds",
+          "money_funds"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.75,
+      "sources": [
+        {
+          "title": "OFR Blog, An Update on How the Treasury Clearing Rule for Repo Might Affect SOFR (20 Oct 2026)",
+          "url": "https://www.financialresearch.gov/the-ofr-blog/2026/10/20/how-treasury-clearing-rule-repo-affect-sofr/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L25",
+      "from": "mandate",
+      "to": "xborder_exempt",
+      "statement": "SEC exemptive relief described on 30 October 2026 excludes repo with certain non-US counterparties when it is under 25% of their cleared Treasury repo book, a threshold that falls 5 points a year, or when the book is under $5 billion.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "eu_banks",
+          "french_banks"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.85,
+      "sources": [
+        {
+          "title": "GARP Risk Intelligence, SEC offers relief (11 Dec 2026)",
+          "url": "https://www.garp.org/risk-intelligence/market/sec-offers-relief-261211",
+          "grounding": "fetched"
+        },
+        {
+          "title": "SEC, Treasury clearing implementation",
+          "url": "https://www.sec.gov/securities-topics/treasury-clearing-implementation",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
+    },
+    {
+      "id": "L26",
+      "from": "xborder_exempt",
+      "to": "sofr_volume",
+      "statement": "Trades exempted from clearing do not enter the cleared segments that SOFR is built from, so the cross-border relief should reduce the volume the mandate adds.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "eu_banks",
+          "french_banks"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "OFR Blog, An Update on How the Treasury Clearing Rule for Repo Might Affect SOFR (20 Oct 2026)",
+          "url": "https://www.financialresearch.gov/the-ofr-blog/2026/10/20/how-treasury-clearing-rule-repo-affect-sofr/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "GARP Risk Intelligence, SEC offers relief (11 Dec 2026)",
+          "url": "https://www.garp.org/risk-intelligence/market/sec-offers-relief-261211",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-14"
     }
   ]
 }

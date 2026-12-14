@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-14",
   "predictions": [
     {
       "id": "p-fr-trillion",
@@ -57,6 +57,42 @@
       "probability": 0.6,
       "resolvesBy": "2028-06-30",
       "resolutionSource": "OFR blog, briefs and non-centrally cleared bilateral repo data",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": null
+    },
+    {
+      "id": "p-crf-ficc-share",
+      "claim": "c-stablecoin-hedge-fund-funding",
+      "madeOn": "2026-12-14",
+      "statement": "A New York Fed, OFR or SEC N-MFP based publication shows FICC-sponsored trades at more than 85% of the Circle Reserve Fund's repo holdings for a date in the first half of 2027, up from 77% in the fourth quarter of 2025.",
+      "probability": 0.4,
+      "resolvesBy": "2027-10-31",
+      "resolutionSource": "SEC N-MFP filings for the Circle Reserve Fund; New York Fed and OFR publications",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "Resolves false if the share is 85% or lower, or if no named source reports it by the date."
+    },
+    {
+      "id": "p-sofr-volume-july-2027",
+      "claim": "c-sofr-volume-undershoot",
+      "madeOn": "2026-12-14",
+      "statement": "Average daily SOFR transaction volume across the business days of July 2027 is below $3.6 trillion.",
+      "probability": 0.6,
+      "resolvesBy": "2027-08-15",
+      "resolutionSource": "New York Fed SOFR data (markets.newyorkfed.org)",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "The December 2026 average to the 10th was about $3.27 trillion."
+    },
+    {
+      "id": "p-srf-year-end-2026",
+      "claim": "c-year-end-srf-record",
+      "madeOn": "2026-12-14",
+      "statement": "Total borrowing in the New York Fed's standing repo operations on 31 December 2026 exceeds $75 billion.",
+      "probability": 0.5,
+      "resolvesBy": "2027-01-15",
+      "resolutionSource": "New York Fed repo operation results",
       "outcome": null,
       "resolvedOn": null,
       "note": null
