@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-21",
   "candidates": [
     {
       "id": "c-residual-intragroup",
@@ -54,8 +54,45 @@
       "claim": "Sixty-five percent of hedge fund repo carries no haircut. From 30 June 2027 most of it must be cleared, and cleared trades carry clearinghouse margin. The share of hedge fund repo at zero haircut should fall sharply.",
       "bucket": "drowned-out",
       "novelty": "Low. This is an active debate among regulators and the industry; it is included because the library reaches it mechanically and it gives a clean test of the method.",
-      "whyUncertain": "Cross-margining with futures and dealers absorbing margin themselves could leave funds' effective terms unchanged.",
+      "whyUncertain": "Cross-margining with futures and dealers absorbing margin themselves could leave funds' effective terms unchanged. Added 2026-12-21: a Federal Reserve staff note of 25 November 2026 finds hedge fund haircuts near zero in the segment that is already cleared, which weighs against this claim (see c-dealers-carry-margin).",
       "prediction": "p-hedge-fund-haircuts"
+    },
+    {
+      "id": "c-debt-limit-repo-relief",
+      "foundOn": "2026-12-21",
+      "chain": [
+        "L30",
+        "L28",
+        "L29"
+      ],
+      "requires": [],
+      "headline": "A debt limit standoff in early 2027 will lower repo rates before it raises them.",
+      "conventional": "The approaching debt limit is one more source of stress for short-term funding markets.",
+      "claim": "Once the limit binds, the Treasury cannot add debt, so it cuts bill supply and spends down its cash. Money funds that can no longer buy as many bills lend more in repo, and more repo cash lowers repo rates relative to the Fed's rates. The pressure comes later, when the limit is lifted and the Treasury sells bills to rebuild its cash.",
+      "bucket": "one-sided",
+      "novelty": "Well known among rates strategists. The Reuters report that carries the 'risks loom' headline quotes analysts saying it, and BNY commentary and an IMF working paper on the 2025 episode describe the same sequence. It is here because the headline framing runs the other way and the chain gives a test that resolves in four months.",
+      "whyUncertain": "The limit may not bind by March, or Congress may lift it quickly, which would bring heavy bill issuance instead. The link from money fund cash to repo rates is statistically weak in the Fed's own estimate. March also contains a tax date and a quarter-end, and the Fed's standing repo operations and bill purchases move the spread for unrelated reasons.",
+      "prediction": "p-debt-limit-repo-relief"
+    },
+    {
+      "id": "c-dealers-carry-margin",
+      "foundOn": "2026-12-21",
+      "chain": [
+        "L10",
+        "L11",
+        "L32",
+        "L33"
+      ],
+      "requires": [
+        "L8"
+      ],
+      "headline": "The clearing mandate will leave hedge fund repo haircuts near zero, with dealers carrying the margin.",
+      "conventional": "Mandatory clearing will make hedge funds post margin on Treasury repo and so reduce their leverage.",
+      "claim": "Cleared trades carry clearinghouse margin, but in the cleared segment that exists today that margin is not charged to hedge fund clients: their sponsored repo haircuts have been near zero since late 2021, the same as in uncleared repo. If dealers go on carrying the margin when the rest of the market moves into clearing in mid-2027, the mandate changes where trades are booked without changing the terms hedge funds get. This is the opposite of the earlier candidate c-hedge-fund-haircuts.",
+      "bucket": "drowned-out",
+      "novelty": "Not original. A Federal Reserve staff note of 25 November 2026 reaches this conclusion from transaction data, and who bears clearing margin is an open argument in the industry. A search found no press coverage of the note.",
+      "whyUncertain": "The evidence is from voluntary clearing. Once clearing is compulsory and volumes are larger, dealers may no longer be willing to fund the margin, and some clearing members already charge haircuts. The note matches only about 58% of hedge fund borrowing by volume and looks only at contractual haircuts, not margin collected in other forms.",
+      "prediction": "p-dealers-carry-margin"
     }
   ]
 }
