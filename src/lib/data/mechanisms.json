@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-21",
   "terms": [
     {
       "id": "qe_leverage",
@@ -105,6 +105,56 @@
       "id": "fr_trillion",
       "label": "French banks carry a collateral funding gap near $1 trillion",
       "kind": "quantity"
+    },
+    {
+      "id": "fed_bill_buying",
+      "label": "The Fed buys Treasury bills to keep reserves ample",
+      "kind": "behaviour"
+    },
+    {
+      "id": "debt_limit_binds",
+      "label": "The federal debt limit binds and the Treasury cuts bill supply and runs down its cash",
+      "kind": "event"
+    },
+    {
+      "id": "bill_supply",
+      "label": "Treasury bills held by the private sector",
+      "kind": "quantity"
+    },
+    {
+      "id": "mmf_repo_cash",
+      "label": "Money fund cash available to lend in repo",
+      "kind": "quantity"
+    },
+    {
+      "id": "repo_spread",
+      "label": "Overnight Treasury repo rates relative to the Fed's administered rates",
+      "kind": "quantity"
+    },
+    {
+      "id": "dealer_bears_margin",
+      "label": "Dealers carry clearinghouse margin on client trades instead of charging it as a haircut",
+      "kind": "behaviour"
+    },
+    {
+      "id": "ai_vehicles",
+      "label": "Large technology firms finance data centres through off-balance-sheet vehicles",
+      "kind": "behaviour"
+    },
+    {
+      "id": "nonbank_ai_debt",
+      "label": "Private credit funds and insurers hold data centre vehicle debt",
+      "kind": "market_state"
+    },
+    {
+      "id": "bank_lines_ai",
+      "label": "Banks provide funding lines to data centre vehicles",
+      "kind": "market_state"
+    },
+    {
+      "id": "ai_stress_to_banks",
+      "label": "Stress at data centre vehicles reaches banks through their funding lines",
+      "kind": "event"
     }
   ],
   "links": [
@@ -567,7 +617,7 @@
       "id": "L15",
       "from": "ccp_margin",
       "to": "hf_squeeze",
-      "statement": "Margin on cleared trades removes the zero-haircut terms hedge funds get bilaterally.",
+      "statement": "Margin on cleared trades removes the zero-haircut terms hedge funds get bilaterally. A Federal Reserve staff note of November 2026 cuts against this: in the segment already cleared, hedge fund haircuts are near zero.",
       "sign": "+",
       "domain": {
         "jurisdictions": [
@@ -580,13 +630,18 @@
         "from": "2027-06",
         "to": null
       },
-      "status": "proposed",
-      "confidence": null,
+      "status": "contested",
+      "confidence": 0.3,
       "sources": [
         {
           "title": "Chicago Fed Letter 517, Treasury clearing and margin",
           "url": "https://www.chicagofed.org/-/media/publications/chicago-fed-letter/2026/cfl517.pdf?sc_lang=en",
           "grounding": "searched"
+        },
+        {
+          "title": "Federal Reserve FEDS Notes, The Surprising Stability of Hedge Fund Repo Haircuts (25 Nov 2026)",
+          "url": "https://federalreserve.gov/econres/notes/feds-notes/the-surprising-stability-of-hedge-fund-repo-haircuts-20261125.html",
+          "grounding": "fetched"
         }
       ],
       "origin": "scan-2026-12-08",
@@ -660,6 +715,316 @@
         }
       ],
       "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L27",
+      "from": "fed_bill_buying",
+      "to": "bill_supply",
+      "statement": "The Fed's reserve management purchases, which began in December 2025 and totalled about $120 billion by mid-April 2026, reduced the bills available to private holders.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds"
+        ],
+        "from": "2025-12",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "Federal Reserve FEDS Notes, Repo Markets and the Fed's Balance Sheet (26 Aug 2026)",
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L28",
+      "from": "bill_supply",
+      "to": "mmf_repo_cash",
+      "statement": "Money funds treat bills and repo as close substitutes, so when the private sector has to hold more bills, funds have less cash to lend in repo. When the Fed bought bills in early 2026, funds moved from bills into repo.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "Federal Reserve FEDS Notes, Repo Markets and the Fed's Balance Sheet (26 Aug 2026)",
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L29",
+      "from": "mmf_repo_cash",
+      "to": "repo_spread",
+      "statement": "More money fund cash in repo lowers repo rates relative to the rate the Fed pays on reserves. The estimated effect of fund assets is negative but only marginally significant, and $100 billion of net bill issuance adds about 1.3 basis points to the spread.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.65,
+      "sources": [
+        {
+          "title": "Federal Reserve FEDS Notes, Repo Markets and the Fed's Balance Sheet (26 Aug 2026)",
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L30",
+      "from": "debt_limit_binds",
+      "to": "bill_supply",
+      "statement": "The debt limit of $41.1 trillion is projected to bind in February or March 2027. Analysts quoted by Reuters say a binding limit could ease repo pressure for a time because the Treasury draws down cash, and that bill issuance to rebuild cash after the limit is lifted could push funding costs up.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds"
+        ],
+        "from": "2027-01",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.7,
+      "sources": [
+        {
+          "title": "Reuters via Kitco, US funding markets face modest year-end stress, debt ceiling risks loom (18 Dec 2026)",
+          "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+          "grounding": "fetched"
+        },
+        {
+          "title": "National Taxpayers Union, Debt Limit Likely to Be Hit in February (12 Nov 2026)",
+          "url": "https://www.ntu.org/publications/detail/debt-limit-likely-to-be-hit-in-february-with-the-x-date-reached-by-december-2027",
+          "grounding": "fetched"
+        },
+        {
+          "title": "IMF Working Paper 2025/127, Repo Market Volatility and the U.S. Debt Ceiling",
+          "url": "https://www.imf.org/en/Publications/WP/Issues/2025/06/27/Repo-Market-Volatility-and-the-U-S-568023",
+          "grounding": "fetched"
+        },
+        {
+          "title": "BNY, Debt Ceiling Impacts on the Front End",
+          "url": "https://www.bny.com/corporate/global/en/solutions/platforms/execution-services/iflow/short-thoughts/debt-ceiling-impacts-on-the-front-end.html",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L31",
+      "from": "qe_withdraw",
+      "to": "repo_spread",
+      "statement": "Balance sheet limits at reporting dates raise repo rates. Repo over the 2026 year-end was priced near 4.34% on 16 December, about 9 basis points above the top of the Fed's target range.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "Reuters via Kitco, US funding markets face modest year-end stress, debt ceiling risks loom (18 Dec 2026)",
+          "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L32",
+      "from": "ccp_margin",
+      "to": "dealer_bears_margin",
+      "statement": "In the part of the market already cleared, clearinghouse margin does not show up as client haircuts. Hedge fund borrowing in sponsored repo has carried haircuts near zero since late 2021, the same as in uncleared bilateral repo. The authors suggest dealers do not pass the clearinghouse's margin on; they do not test why.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "hedge_funds"
+        ],
+        "from": "2021-10",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.75,
+      "sources": [
+        {
+          "title": "Federal Reserve FEDS Notes, The Surprising Stability of Hedge Fund Repo Haircuts (25 Nov 2026)",
+          "url": "https://federalreserve.gov/econres/notes/feds-notes/the-surprising-stability-of-hedge-fund-repo-haircuts-20261125.html",
+          "grounding": "fetched"
+        },
+        {
+          "title": "Risk.net article reproduced by DTCC, Risk Awards 2026",
+          "url": "https://www.dtcc.com/-/media/Files/PDFs/Risk-Awards-2026-DTCC.pdf",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L33",
+      "from": "dealer_bears_margin",
+      "to": "hf_squeeze",
+      "statement": "If dealers keep carrying the margin, mandatory clearing leaves hedge funds' zero-haircut terms in place. The Fed staff note concludes that central clearing alone is unlikely to change margin practices. That is a forecast for a rule not yet in force, and some clearing members already charge haircuts to cover their costs.",
+      "sign": "-",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers",
+          "hedge_funds"
+        ],
+        "from": "2027-06",
+        "to": null
+      },
+      "status": "contested",
+      "confidence": 0.6,
+      "requires": [
+        "hf_zero"
+      ],
+      "sources": [
+        {
+          "title": "Federal Reserve FEDS Notes, The Surprising Stability of Hedge Fund Repo Haircuts (25 Nov 2026)",
+          "url": "https://federalreserve.gov/econres/notes/feds-notes/the-surprising-stability-of-hedge-fund-repo-haircuts-20261125.html",
+          "grounding": "fetched"
+        },
+        {
+          "title": "State Street, Central clearing mandate FAQs",
+          "url": "https://www.statestreet.com/lu/en/insights/central-clearing-mandate-faqs",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L34",
+      "from": "ai_vehicles",
+      "to": "nonbank_ai_debt",
+      "statement": "Data centre vehicles, often joint ventures or special purpose entities in which the technology firm holds a minority stake and signs a long lease, raise debt through private placements bought by private credit funds, insurers and other institutional investors.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "hyperscalers",
+          "private_credit",
+          "insurers"
+        ],
+        "from": "2025-01",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "BIS Quarterly Review March 2026, Financing the AI infrastructure boom: on- and off-balance sheet borrowing",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2603u.htm",
+          "grounding": "fetched"
+        },
+        {
+          "title": "Bank of England, Financial Stability Report, November 2026",
+          "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026?view=full",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L35",
+      "from": "ai_vehicles",
+      "to": "bank_lines_ai",
+      "statement": "Banks support the same vehicles with funding lines. The BIS reports this without giving amounts.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "hyperscalers",
+          "banks"
+        ],
+        "from": "2025-01",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.7,
+      "sources": [
+        {
+          "title": "BIS Quarterly Review March 2026, Financing the AI infrastructure boom: on- and off-balance sheet borrowing",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2603u.htm",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
+    },
+    {
+      "id": "L36",
+      "from": "bank_lines_ai",
+      "to": "ai_stress_to_banks",
+      "statement": "Funding lines would carry refinancing trouble at a vehicle back to the banks that provide them. The BIS names this as a possible new channel; no source measures it.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "hyperscalers",
+          "banks"
+        ],
+        "from": "2025-01",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "BIS Quarterly Review March 2026, Financing the AI infrastructure boom: on- and off-balance sheet borrowing",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2603u.htm",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-21"
     }
   ]
 }

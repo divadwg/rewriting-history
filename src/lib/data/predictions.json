@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-21",
   "predictions": [
     {
       "id": "p-fr-trillion",
@@ -60,6 +60,30 @@
       "outcome": null,
       "resolvedOn": null,
       "note": null
+    },
+    {
+      "id": "p-debt-limit-repo-relief",
+      "claim": "c-debt-limit-repo-relief",
+      "madeOn": "2026-12-21",
+      "statement": "The average of SOFR minus the effective federal funds rate over the business days of March 2027 is lower than the same average over the business days of December 2026.",
+      "probability": 0.6,
+      "resolvesBy": "2027-04-15",
+      "resolutionSource": "Federal Reserve Bank of New York reference rate data for SOFR and EFFR",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "Made before the December 2026 average was complete. It fails if the limit has not bound by March or is lifted early."
+    },
+    {
+      "id": "p-dealers-carry-margin",
+      "claim": "c-dealers-carry-margin",
+      "madeOn": "2026-12-21",
+      "statement": "A Federal Reserve or OFR publication reports a median or typical haircut of 0.25% or less on hedge fund borrowing in FICC sponsored repo for a period after 30 June 2027. If no such publication reports a figure by the resolution date, this counts as false.",
+      "probability": 0.5,
+      "resolvesBy": "2028-06-30",
+      "resolutionSource": "Federal Reserve FEDS Notes; OFR blog, briefs and cleared repo data",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "Points the opposite way to p-hedge-fund-haircuts, which was made at 0.6 before the Fed note appeared and is left unchanged."
     }
   ]
 }
