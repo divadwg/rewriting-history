@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-28",
   "terms": [
     {
       "id": "qe_leverage",
@@ -104,6 +104,41 @@
     {
       "id": "fr_trillion",
       "label": "French banks carry a collateral funding gap near $1 trillion",
+      "kind": "quantity"
+    },
+    {
+      "id": "genius_rule",
+      "label": "GENIUS Act: payment stablecoins must be backed one-for-one by short-term safe assets",
+      "kind": "rule"
+    },
+    {
+      "id": "stable_bill_demand",
+      "label": "Stablecoin issuers buy Treasury bills on the scale of the largest money funds",
+      "kind": "quantity"
+    },
+    {
+      "id": "bill_scarcity",
+      "label": "Treasury bills are scarcer and lower-yielding for other buyers",
+      "kind": "market_state"
+    },
+    {
+      "id": "stable_repo",
+      "label": "A large stablecoin reserve fund lends most of its assets in repo",
+      "kind": "behaviour"
+    },
+    {
+      "id": "hf_sponsored",
+      "label": "Hedge funds borrow money fund cash through sponsored cleared repo",
+      "kind": "market_state"
+    },
+    {
+      "id": "hf_stable_exposure",
+      "label": "Hedge fund Treasury financing is exposed to stablecoin redemptions",
+      "kind": "market_state"
+    },
+    {
+      "id": "srf_draw",
+      "label": "Borrowing from the Fed's standing repo operations rises at reporting dates",
       "kind": "quantity"
     }
   ],
@@ -660,6 +695,223 @@
         }
       ],
       "origin": "french-banks-treasury-repo"
+    },
+    {
+      "id": "L18",
+      "from": "genius_rule",
+      "to": "stable_bill_demand",
+      "statement": "The Act requires one-for-one backing with eligible assets, mainly short Treasury securities. Issuers held about $153 billion of bills at end-2025, and one estimate puts net new bill demand at $400 billion to $2.3 trillion by 2030.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "stablecoin_issuers",
+          "money_funds"
+        ],
+        "from": "2025-07",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.75,
+      "sources": [
+        {
+          "title": "Brookings, Liang and Neiman, Stablecoins after GENIUS: Private money, public debt, and the global dollar",
+          "url": "https://www.brookings.edu/articles/stablecoins-after-genius/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "BIS Working Paper 1270, Ahmed and Aldasoro, Stablecoins and safe asset prices (revised February 2026; copy hosted by Banque de France)",
+          "url": "https://www.banque-france.fr/system/files/2026-02/Stablecoins-and-safe-asset-prices.pdf",
+          "grounding": "fetched"
+        },
+        {
+          "title": "White House Council of Economic Advisers, Effects of Stablecoin Yield Prohibition on Bank Lending",
+          "url": "https://www.whitehouse.gov/research/2026/04/effects-of-stablecoin-yield-prohibition-on-bank-lending/",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-28"
+    },
+    {
+      "id": "L19",
+      "from": "stable_bill_demand",
+      "to": "bill_scarcity",
+      "statement": "A two-standard-deviation inflow into stablecoins lowers 3-month bill yields by 2.5 to 3.5 basis points, and by 5 to 8 when bills are scarce. The effect is not significant when bill supply is ample, and a Kansas City Fed bulletin argues net demand rises only if the money does not come from other bill holders.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "stablecoin_issuers",
+          "money_funds"
+        ],
+        "from": "2021-01",
+        "to": null
+      },
+      "status": "contested",
+      "confidence": 0.6,
+      "sources": [
+        {
+          "title": "BIS Working Paper 1270, Ahmed and Aldasoro, Stablecoins and safe asset prices (revised February 2026; copy hosted by Banque de France)",
+          "url": "https://www.banque-france.fr/system/files/2026-02/Stablecoins-and-safe-asset-prices.pdf",
+          "grounding": "fetched"
+        },
+        {
+          "title": "Kansas City Fed Economic Bulletin, Stablecoins could increase Treasury demand, but only by reducing demand for other assets",
+          "url": "https://www.kansascityfed.org/research/economic-bulletin/stablecoins-could-increase-treasury-demand-but-only-by-reducing-demand-for-other-assets/",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-28"
+    },
+    {
+      "id": "L20",
+      "from": "bill_scarcity",
+      "to": "mmf_to_ficc",
+      "statement": "If stablecoin issuers take bills that money funds would otherwise hold, money fund cash moves into repo. A Fed note describes this channel for the Fed's own bill purchases; no source found tests it for stablecoins.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds"
+        ],
+        "from": "2025-07",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "sources": [
+        {
+          "title": "FEDS Notes, Repo Markets and the Fed's Balance Sheet: Implications for Monetary Policy Implementation",
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-28"
+    },
+    {
+      "id": "L21",
+      "from": "stable_repo",
+      "to": "mmf_to_ficc",
+      "statement": "The Circle Reserve Fund, a money fund holding about 86% of USDC reserves, had 69% of net assets in repo in 2026, and FICC-sponsored trades were 77% of its repo by the fourth quarter of 2025.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "stablecoin_issuers"
+        ],
+        "from": "2023-03",
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "title": "New York Fed Liberty Street Economics, Stablecoins and (Non)Crypto Shocks: A 2026 Update",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/stablecoins-and-noncrypto-shocks-a-2026-update/",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-28"
+    },
+    {
+      "id": "L22",
+      "from": "mmf_to_ficc",
+      "to": "hf_sponsored",
+      "statement": "The ultimate borrowers in FICC-sponsored repo are generally entities with net funding demand, such as hedge funds, and money fund lending through FICC mirrors hedge fund basis trades.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "hedge_funds",
+          "dealers"
+        ],
+        "from": null,
+        "to": null
+      },
+      "status": "supported",
+      "confidence": 0.75,
+      "sources": [
+        {
+          "title": "New York Fed Liberty Street Economics, Stablecoins and (Non)Crypto Shocks: A 2026 Update",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/stablecoins-and-noncrypto-shocks-a-2026-update/",
+          "grounding": "fetched"
+        },
+        {
+          "title": "BIS Quarterly Review, Money market funds, other non-bank financial institutions and sponsored cleared repo",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2312z.htm",
+          "grounding": "searched"
+        }
+      ],
+      "origin": "scan-2026-12-28"
+    },
+    {
+      "id": "L23",
+      "from": "hf_sponsored",
+      "to": "hf_stable_exposure",
+      "statement": "If a stablecoin reserve fund is among the lenders in sponsored repo, heavy redemptions of the stablecoin would withdraw overnight cash from hedge fund borrowers.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "money_funds",
+          "hedge_funds"
+        ],
+        "from": "2023-03",
+        "to": null
+      },
+      "status": "proposed",
+      "confidence": null,
+      "requires": [
+        "stable_repo"
+      ],
+      "sources": [],
+      "origin": "scan-2026-12-28"
+    },
+    {
+      "id": "L24",
+      "from": "qe_withdraw",
+      "to": "srf_draw",
+      "statement": "Nearly $99 billion was borrowed from the standing repo operations over three sessions around the November 2026 month-end, which a strategist quoted by Reuters put down to period-end window dressing. Treasury settlements and falling reserves fell on the same days, and another strategist saw no sign of unusually tight dealer balance sheets.",
+      "sign": "+",
+      "domain": {
+        "jurisdictions": [
+          "US"
+        ],
+        "actors": [
+          "dealers"
+        ],
+        "from": "2025-10",
+        "to": null
+      },
+      "status": "contested",
+      "confidence": 0.55,
+      "sources": [
+        {
+          "title": "Reuters via Kitco, US funding markets face modest year-end stress, debt ceiling risks loom (18 Dec 2026)",
+          "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+          "grounding": "fetched"
+        },
+        {
+          "title": "Reuters via Zawya, US banks tap Fed repo facility for $65bln as month-end funding pressure weighs",
+          "url": "https://www.zawya.com/en/business/us-banks-tap-fed-repo-facility-for-65bln-as-month-end-funding-pressure-weighs-2653011",
+          "grounding": "fetched"
+        }
+      ],
+      "origin": "scan-2026-12-28"
     }
   ]
 }
