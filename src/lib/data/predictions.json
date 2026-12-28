@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-28",
   "predictions": [
     {
       "id": "p-fr-trillion",
@@ -60,6 +60,42 @@
       "outcome": null,
       "resolvedOn": null,
       "note": null
+    },
+    {
+      "id": "p-stablecoin-ficc-share",
+      "claim": "c-stablecoin-hedge-fund-funding",
+      "madeOn": "2026-12-28",
+      "statement": "In the Circle Reserve Fund's N-MFP filing for 30 September 2027, repo with FICC as counterparty is at least 85% of the fund's repo holdings by value, up from 77% in the fourth quarter of 2025.",
+      "probability": 0.5,
+      "resolvesBy": "2027-11-30",
+      "resolutionSource": "SEC N-MFP filings for the Circle Reserve Fund; New York Fed Liberty Street Economics",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "Tests whether the reserve fund's lending keeps concentrating in sponsored repo after the mandate. It does not test the redemption step, which only a stress episode would show."
+    },
+    {
+      "id": "p-stablecoin-bills-to-repo",
+      "claim": "c-stablecoin-bills-to-repo",
+      "madeOn": "2026-12-28",
+      "statement": "A Federal Reserve System, BIS, OFR or IMF publication reports an empirical estimate in which stablecoin issuers' Treasury bill purchases raise money fund repo lending or lower repo rates.",
+      "probability": 0.2,
+      "resolvesBy": "2027-12-31",
+      "resolutionSource": "Federal Reserve Board and Reserve Bank research, BIS, OFR and IMF publications",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "A low prior: the middle link has no direct evidence yet."
+    },
+    {
+      "id": "p-clearing-srf-draws",
+      "claim": "c-clearing-srf-draws",
+      "madeOn": "2026-12-28",
+      "statement": "Total borrowing at the Fed's standing repo operations on the last business day of December 2027 is lower than on the last business day of December 2026.",
+      "probability": 0.45,
+      "resolvesBy": "2028-01-14",
+      "resolutionSource": "New York Fed repo operations data",
+      "outcome": null,
+      "resolvedOn": null,
+      "note": "Registered before the 31 December 2026 figure was known."
     }
   ]
 }

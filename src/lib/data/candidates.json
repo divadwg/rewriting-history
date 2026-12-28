@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-28",
   "candidates": [
     {
       "id": "c-residual-intragroup",
@@ -56,6 +56,61 @@
       "novelty": "Low. This is an active debate among regulators and the industry; it is included because the library reaches it mechanically and it gives a clean test of the method.",
       "whyUncertain": "Cross-margining with futures and dealers absorbing margin themselves could leave funds' effective terms unchanged.",
       "prediction": "p-hedge-fund-haircuts"
+    },
+    {
+      "id": "c-stablecoin-hedge-fund-funding",
+      "foundOn": "2026-12-28",
+      "chain": [
+        "L21",
+        "L22",
+        "L23"
+      ],
+      "requires": [],
+      "headline": "A run on a large stablecoin would pull overnight funding from hedge funds before it sold any Treasury bills.",
+      "conventional": "The risk stablecoins pose to the Treasury market is a forced sale of bills during a run.",
+      "claim": "The fund that holds most USDC reserves keeps 69% of its assets in repo, and 77% of that repo is FICC-sponsored. The New York Fed says the ultimate borrowers in sponsored repo are generally entities such as hedge funds. Overnight repo is the first asset a reserve fund would let run off to meet redemptions, so the first effect of heavy redemptions should be a loss of repo funding for those borrowers, with bill sales coming second.",
+      "bucket": "drowned-out",
+      "novelty": "Partly known. The New York Fed post documents the repo share and the sponsored counterparties and says the fund swapped interest-rate risk for counterparty risk. One commentary piece returned by the search notes that issuers lending in repo can fund basis trades. No source found tests what a redemption wave would do to hedge fund financing.",
+      "whyUncertain": "The fund is small next to the sponsored repo market, so other lenders could replace its cash within a day. The finding covers one issuer; the largest issuer does not use this structure. The fund could also meet redemptions from maturing bills and keep its repo.",
+      "prediction": "p-stablecoin-ficc-share"
+    },
+    {
+      "id": "c-stablecoin-bills-to-repo",
+      "foundOn": "2026-12-28",
+      "chain": [
+        "L18",
+        "L19",
+        "L20",
+        "L22"
+      ],
+      "requires": [],
+      "headline": "Stablecoin demand for Treasury bills may end up as extra repo funding for hedge funds.",
+      "conventional": "Stablecoin reserve demand matters because it lowers bill yields and the Treasury's borrowing cost.",
+      "claim": "The GENIUS Act steers stablecoin reserves into short Treasury bills, and stablecoin inflows lower bill yields when bills are scarce. Money funds that find fewer bills at acceptable yields place more cash in repo, much of it through FICC-sponsored trades whose borrowers are generally hedge funds. A Fed note describes the same displacement when the Fed itself buys bills. If the chain holds, stablecoin growth adds to leveraged Treasury financing at one remove.",
+      "bucket": "unreported",
+      "novelty": "A search found the bill-yield effect and the money fund shift to cleared repo studied separately. One bank white paper says in general terms that stablecoin demand could affect repo rates. No source found measures money funds being displaced from bills into repo by stablecoin buying.",
+      "whyUncertain": "The middle link is untested. If stablecoin money comes out of money funds, those funds shrink and have less to lend in repo. The measured yield effect is not significant when bill supply is ample, and the Treasury can issue more bills to meet the demand.",
+      "prediction": "p-stablecoin-bills-to-repo"
+    },
+    {
+      "id": "c-clearing-srf-draws",
+      "foundOn": "2026-12-28",
+      "chain": [
+        "L10",
+        "L12",
+        "L16",
+        "L24"
+      ],
+      "requires": [
+        "L3"
+      ],
+      "headline": "The Treasury clearing mandate could reduce year-end borrowing from the Fed's standing repo operations.",
+      "conventional": "Year-end use of the Fed's repo backstop depends on the level of reserves and on how willing dealers are to use it.",
+      "claim": "Dealers shed repo before reporting dates, and borrowing from the Fed's standing repo operations has jumped on those dates. From 30 June 2027 most Treasury repo must be cleared, which lets dealers net matched trades off the balance sheet. With less to shed at year-end, private repo capacity should hold up better and less borrowing should spill over to the Fed.",
+      "bucket": "unreported",
+      "novelty": "A search found discussion of clearing the Fed's operations themselves, including a New York Fed speech in November 2026, and of netting gains from the mandate. No source found links the mandate to lower reporting-date use of the operations. The claim overlaps with the earlier quarter-end netting candidate and shares its weakest link.",
+      "whyUncertain": "The link from dealer pullback to Fed borrowing is contested: Treasury settlements and reserve levels move usage on the same days. The Fed's operations are not centrally cleared, so borrowing from them cannot be netted and may look worse next to cleared trades, or better used if the FOMC decides to clear them. Reserve purchases by the Fed could lower usage for unrelated reasons, which would make the prediction come true without the mechanism.",
+      "prediction": "p-clearing-srf-draws"
     }
   ]
 }
